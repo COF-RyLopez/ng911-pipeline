@@ -16,6 +16,9 @@ dbt_packages/
 # Raw cached data (re-downloadable via scripts/fetch_pilot_data.py)
 data/cache/
 
+# Private analysis that must never be published (Mapillary sign check: no open licence)
+data/private/
+
 # OS specific files
 .DS_Store
 Thumbs.db

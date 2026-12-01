@@ -60,6 +60,7 @@ jobs:
         if: matrix.county == '06019'  # the test geocodes 2600 Fresno St
         run: |
           python scripts/test_nena_service.py
+          python scripts/test_mapillary_sign_check.py   # offline: no Mapillary data in CI
 
       - name: Publish GeoParquet & PMTiles to Cloudflare R2
         if: github.ref == 'refs/heads/main' && matrix.county == '06019'
