@@ -43,13 +43,29 @@ state routes) becomes the second comparison when we have one.
 2. **Snap.** Same rules as the national note: segments within 20 m; travel bearing = facing + 180°,
    within 30° of the segment bearing (FT or TF); near an intersection, the approach whose end bearing
    matches; otherwise right-side rule. Unsnapped signs are counted by reason.
-3. **Confidence.** A finding needs a detection seen in two or more images, and its last-seen date. Older
-   than five years is listed as stale, not as a finding.
+3. **Confidence.** Mapillary map features are already merged from several image detections, so each one
+   counts once. Its last-seen date decides freshness: older than five years is counted as stale and left
+   out of the findings.
 4. **Speed propagation.** A posted value applies downstream to the next speed sign, route change or a
    higher-class intersection. A finding is a mismatch on that run of segments, not on one segment.
 5. **Output.** `data/private/mapillary_sign_check.gpkg` and a CSV: finding type, segment ID, direction,
    county value, what the sign suggests, sightings, last seen, and a Mapillary viewer link for staff.
    The summary prints counts by finding type and by city, and nothing goes to the build logs.
+
+## Running it
+
+`scripts/mapillary_sign_check.py` (tests: `scripts/test_mapillary_sign_check.py`, offline, run in CI).
+After `scripts/fetch_pilot_data.py` has cached the county centerlines:
+
+```
+export MAPILLARY_TOKEN='MLY|...'
+python scripts/mapillary_sign_check.py --county Fresno --max-tiles 50   # quick trial
+python scripts/mapillary_sign_check.py --county Fresno                  # whole county
+```
+
+It stops if run in CI or without a token, and writes only to `data/private/mapillary_sign_check/`
+(`findings.csv`, `findings.geojson`, `signs.csv`, cached `tiles/`). The first version compares against
+the OpenAddresses centerline attributes; stop, yield and turn signs at intersections come out as candidates.
 
 ## What I need from Ryan
 
